@@ -1,0 +1,423 @@
+/* Studio OS / Today: decision-first, factual and compact operations dashboard */
+.dashboard { display: grid; gap: 19px; min-width: 0; color: var(--app-text); }
+.pageHeader {
+  display: flex; align-items: end; justify-content: space-between;
+  gap: 20px; min-height: 100px; margin-bottom: 3px;
+}
+.pageHeader h1 {
+  margin: 4px 0 7px; color: #1c3540;
+  font: 790 clamp(2.1rem,3vw,2.8rem)/1.08 Inter,"Segoe UI",sans-serif;
+  letter-spacing: -.061em;
+}
+.pageHeader > div > p:last-child {
+  margin: 0; color: #60737a; font-size: .82rem; line-height: 1.55;
+}
+.eyebrow,.cardEyebrow {
+  margin: 0 !important; color: #187b74 !important;
+  font-size: .75rem !important; font-weight: 780;
+  text-transform: uppercase; letter-spacing: .115em;
+}
+.headerActions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 9px; }
+.headerActions a { min-height: 41px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+.headerActions a:focus-visible { outline: 3px solid #158879; outline-offset: 3px; }
+.workdayBrief {
+  position: relative;
+  overflow: hidden;
+  display: grid; grid-template-columns: 152px minmax(0,1fr) auto;
+  gap: 18px; align-items: center;
+  min-height: 103px; padding: 21px 26px;
+  border: 1px solid #264d57; border-radius: 12px;
+  color: #ecfbfb;
+  background: linear-gradient(108deg,#1e414c 0%,#173740 63%,#12313b 100%);
+  box-shadow: 0 8px 22px rgb(15 52 60 / 9%);
+}
+.workdayBrief::after {
+  position: absolute; content: ""; pointer-events: none;
+  width: 220px; height: 220px; border: 1px solid rgb(189 241 225 / 12%);
+  border-radius: 50%; right: -105px; top: -100px;
+}
+.briefingLabel {
+  display: flex; align-items: center; gap: 10px;
+  color: #a8eddf; font-size: .75rem; font-weight: 800;
+  text-transform: uppercase; letter-spacing: .085em; white-space: nowrap;
+}
+.liveMarker {
+  display: block; width: 9px; height: 9px; flex: 0 0 9px;
+  border-radius: 50%; background: #78dfca;
+  box-shadow: 0 0 0 4px rgb(90 214 185 / 15%);
+}
+.workdayBrief p {
+  max-width: 76ch; margin: 0;
+  color: #f2fafa; font-size: .93rem; font-weight: 600; line-height: 1.6;
+}
+.workdayBrief a {
+  position: relative; z-index: 1; white-space: nowrap;
+  display: inline-flex; gap: 9px; align-items: center; justify-content: center;
+  min-height: 39px; padding: 9px 13px; border-radius: 8px;
+  background: #d7f9ee; color: #084f47;
+  font-size: .79rem; font-weight: 800; text-decoration: none;
+  transition: background-color 140ms ease;
+}
+.workdayBrief a:hover { background: #fff; color: #084f47; text-decoration: none; }
+.workdayBrief a:focus-visible { outline: 3px solid #80ead4; outline-offset: 3px; }
+.kpiGrid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 13px; }
+.kpiCard {
+  position: relative; overflow: hidden;
+  display: grid; grid-template-rows: auto 1fr auto; align-items: start;
+  gap: 8px; min-width: 0; min-height: 138px; padding: 19px 19px 17px;
+  border: 1px solid #dce6e9; border-radius: 11px;
+  background: #fff; color: #243d46; text-decoration: none;
+  box-shadow: 0 2px 5px rgb(23 57 67 / 3%);
+  transition: transform 130ms ease, border-color 130ms ease, box-shadow 130ms ease;
+}
+.kpiCard:hover,.kpiCard:focus-visible {
+  border-color: #a8ccc9; box-shadow: 0 6px 18px rgb(13 72 79 / 9%);
+  transform: translateY(-2px); text-decoration: none;
+}
+.kpiCard p,.kpiCard span { margin: 0; }
+.kpiCard p { max-width: 90%; color: #51666d; font-size: .78rem; font-weight: 690; }
+.kpiCard strong {
+  overflow: hidden; color: #172f39;
+  font-size: clamp(1.65rem,2.5vw,2.05rem); font-weight: 780;
+  letter-spacing: -.065em; line-height: 1.12; white-space: nowrap; text-overflow: ellipsis;
+}
+.kpiCard span:not(.kpiGo) { color: #657881; font-size: .75rem; }
+.kpiCard .kpiGo {
+  position: absolute; top: 15px; right: 17px;
+  color: #118176; font-size: .99rem; font-weight: 750;
+}
+.kpi_warning { border-left: 3px solid #c88736; }
+.kpi_danger { border-left: 3px solid #be4550; }
+.kpi_warning strong { color: #805019; }
+.kpi_danger strong { color: #aa3541; }
+.primaryGrid,.secondaryGrid { min-width: 0; display: grid; gap: 16px; align-items: stretch; }
+.primaryGrid { grid-template-columns: minmax(0,1.36fr) minmax(320px,.9fr); }
+.secondaryGrid { grid-template-columns: minmax(0,1.3fr) minmax(320px,.85fr); }
+.card {
+  overflow: hidden; min-width: 0; display: flex; flex-direction: column;
+  border: 1px solid #dbe5e8; border-radius: 12px;
+  background: #fff; box-shadow: 0 2px 7px rgb(25 54 64 / 3%);
+}
+.cardHeader {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 13px; min-height: 91px;
+  padding: 19px 21px; border-bottom: 1px solid #e5edef;
+}
+.cardHeader h2 {
+  margin: 4px 0 0; color: #243a44;
+  font-size: 1.05rem; font-weight: 780; line-height: 1.28; letter-spacing: -.035em;
+}
+.cardHeader p:last-child:not(.cardEyebrow) { margin: 5px 0 0; color: #657780; font-size: .75rem; line-height: 1.48; }
+.textLink {
+  flex: 0 0 auto; display: inline-flex; align-items: center; min-height: 34px;
+  padding: 5px 9px; border-radius: 7px; color: #0b766c;
+  font-size: .76rem; font-weight: 750; text-decoration: none;
+}
+.textLink:hover { color: #095b54; background: #e9f6f2; text-decoration: none; }
+.textLink:focus-visible { outline: 3px solid #158879; outline-offset: 2px; }
+.attentionCard { border-top: 3px solid #1f8177; }
+.attentionList,.scheduleList,.qualityList { display: grid; }
+.attentionRow,.scheduleRow,.qualityRow {
+  color: inherit; min-width: 0; display: grid; align-items: center;
+  gap: 12px; min-height: 68px; padding: 14px 20px;
+  border-top: 1px solid #e9eff0; text-decoration: none;
+  transition: background-color 120ms ease;
+}
+.attentionRow:first-child,.scheduleRow:first-child,.qualityRow:first-child { border-top: 0; }
+.attentionRow:hover,.scheduleRow:hover,.qualityRow:hover { background: #f5faf9; text-decoration: none; }
+.attentionRow { grid-template-columns: 9px minmax(0,1fr) auto; }
+.scheduleRow { grid-template-columns: 72px 10px minmax(0,1fr) auto; }
+.qualityRow { grid-template-columns: minmax(0,1fr) auto; }
+.severityDot {
+  width: 9px; height: 9px; flex: none; border-radius: 100%;
+  background: #6a8992; box-shadow: 0 0 0 4px #eaf1f2;
+}
+.severity_critical { background: #bb3647; box-shadow: 0 0 0 4px #ffedf0; }
+.severity_warning { background: #c28120; box-shadow: 0 0 0 4px #fff0d6; }
+.severity_info { background: #318c97; box-shadow: 0 0 0 4px #e5f6f7; }
+.attentionCopy,.scheduleCopy,.qualityRow > span:first-child { display: grid; gap: 4px; min-width: 0; }
+.attentionCopy strong,.scheduleCopy strong,.qualityRow strong {
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  color: #2b4048; font-size: .83rem; font-weight: 710;
+}
+.attentionCopy small,.scheduleCopy small,.qualityRow small { color: #6a7a81; font-size: .75rem; }
+.scheduleTime { color: #243f48; font-size: .77rem; font-weight: 770; font-variant-numeric: tabular-nums; }
+.scheduleMarker {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: #138578; box-shadow: 0 0 0 4px #e0f2ee;
+}
+.pipelineGrid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); flex: 1; }
+.pipelineItem {
+  min-width: 0; display: flex; flex-direction: column; gap: 10px;
+  min-height: 123px; padding: 21px 20px; border-right: 1px solid #e8eef0;
+  color: #283f47; text-decoration: none;
+}
+.pipelineItem:last-child { border-right: 0; }
+.pipelineItem:hover { background: #f5faf9; text-decoration: none; }
+.pipelineItem span { color: #587179; font-size: .75rem; font-weight: 680; }
+.pipelineItem strong { color: #1c3842; font-size: 1.75rem; font-weight: 790; line-height: 1; letter-spacing: -.055em; }
+.pipelineItem small { color: #6c7b83; font-size: .75rem; line-height: 1.5; }
+.quickActions {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 8px;
+  padding: 13px 0 0; border-top: 1px solid #dce6e8;
+}
+.quickActions > span {
+  color: #657981; font-size: .75rem; font-weight: 760;
+  letter-spacing: .08em; text-transform: uppercase; margin-right: 8px;
+}
+.quickActions a {
+  min-height: 36px; display: inline-flex; align-items: center; justify-content: center;
+  padding: 7px 12px; border: 1px solid #d6e4e7; border-radius: 8px;
+  background: #fff; color: #3c5760; font-size: .75rem; font-weight: 710; text-decoration: none;
+}
+.quickActions a:hover { background: #e9f6f2; color: #0b7167; border-color: #a3d3c9; text-decoration: none; }
+.emptyBlock { display: flex; align-items: center; gap: 13px; flex: 1; padding: 26px 21px; }
+.emptyBlock > span { flex: 0 0 34px; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: #dff3ed; color: #14705a; }
+.emptyBlock strong { display: block; color: #304b54; font-size: .84rem; }
+.emptyBlock p { margin: 5px 0 0; color: #6d8086; font-size: .75rem; }
+@media(max-width:1230px) {
+  .primaryGrid,.secondaryGrid { grid-template-columns: 1fr; }
+  .workdayBrief { grid-template-columns: minmax(0,1fr) auto; }
+  .briefingLabel { grid-column: 1 / -1; }
+  .kpiGrid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media(max-width:700px) {
+  .dashboard { gap: 15px; }
+  .pageHeader { align-items: flex-start; flex-direction: column; gap: 15px; }
+  .pageHeader h1 { font-size: 2.35rem; }
+  .headerActions { justify-content: flex-start; width: 100%; }
+  .headerActions a { flex: 1 1 auto; }
+  .workdayBrief { grid-template-columns: 1fr; gap: 12px; padding: 19px; }
+  .briefingLabel { grid-column: 1; }
+  .workdayBrief a { justify-self: start; }
+  .cardHeader { padding: 16px 17px; }
+  .attentionRow,.qualityRow { padding: 12px 15px; }
+  .scheduleRow { grid-template-columns: 66px 9px minmax(0,1fr); padding: 12px 14px; }
+  .scheduleRow :global(.app-status) { grid-column: 3; justify-self: start; }
+}
+@media(max-width:470px) {
+  .kpiGrid { gap: 8px; }
+  .kpiCard { min-height: 125px; padding: 15px 12px; gap: 6px; }
+  .kpiCard p { font-size: .75rem; }
+  .kpiCard strong { font-size: 1.45rem; white-space: normal; overflow-wrap: anywhere; }
+  .kpiCard .kpiGo { top: 11px; right: 11px; }
+  .attentionRow { grid-template-columns: 8px minmax(0,1fr); }
+  .attentionRow :global(.app-status) { grid-column: 2; justify-self: start; }
+  .pipelineGrid { grid-template-columns: 1fr; }
+  .pipelineItem { min-height: 90px; border-right: 0; border-bottom: 1px solid #e7eff0; gap: 5px; }
+  .pipelineItem:last-child { border-bottom: 0; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .kpiCard,.attentionRow,.scheduleRow,.qualityRow,.workdayBrief a { transition: none; }
+  .kpiCard:hover { transform: none; }
+}
+
+/* Neutral KPI is a real CSS module export, not an undefined dynamic key. */
+.kpi_default { border-left-color: #dce6e9; }
+
+
+/* V4 / CLEAN AIR — real Today workroom.
+   White/sea-glass operational hierarchy consistent with the accepted home
+   and the real StaffAppShell clean skin. All data, actions and link semantics
+   continue to be owned by StaffOverviewDashboard.tsx and backend guards. */
+.dashboard {
+  --today-line: #deece7;
+  --today-ink: #284d45;
+  --today-muted: #668178;
+  --today-aqua: #208f86;
+  color: var(--app-text, #25443e);
+  font-family: "DM Sans", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  gap: 21px;
+}
+.pageHeader { min-height: 105px; gap: 23px; }
+.pageHeader h1 {
+  color: #24443e;
+  font-family: "Manrope", "DM Sans", "Segoe UI", system-ui, sans-serif;
+  font-size: clamp(2.1rem, 2.8vw, 3rem);
+  font-weight: 780;
+  letter-spacing: -.07em;
+  line-height: 1.13;
+}
+.pageHeader > div > p:last-child {
+  color: #667e75;
+  font-size: .89rem;
+  line-height: 1.7;
+}
+.eyebrow,.cardEyebrow {
+  color: #198d81 !important;
+  font-size: .75rem !important;
+  font-weight: 830;
+  letter-spacing: .12em;
+}
+.headerActions a {
+  min-height: 44px;
+  padding-inline: 13px;
+  font-size: .79rem;
+  font-weight: 780;
+  border-radius: 8px;
+}
+.workdayBrief {
+  grid-template-columns: 170px minmax(0,1fr) auto;
+  min-height: 112px;
+  gap: 24px;
+  padding: 23px 28px;
+  border: 1px solid #cce8dc;
+  border-radius: 15px;
+  color: #275a4e;
+  background: linear-gradient(105deg, #e1f6ed 0%, #f0faf6 64%, #e6f7f1 100%);
+  box-shadow: 0 12px 30px rgb(39 120 92 / 5%);
+}
+.workdayBrief::after {
+  width: 230px;
+  height: 230px;
+  right: -115px;
+  top: -124px;
+  border: 1px solid rgb(43 157 131 / 13%);
+  box-shadow: 0 0 0 39px rgb(43 157 131 / 3%);
+}
+.briefingLabel { color: #238778; font-size: .75rem; font-weight: 860; }
+.liveMarker { background: #29a78d; box-shadow: 0 0 0 4px rgb(41 167 141 / 12%); }
+.workdayBrief p {
+  color: #416b5e;
+  font-size: .91rem;
+  font-weight: 650;
+  line-height: 1.7;
+}
+.workdayBrief a {
+  min-height: 45px;
+  padding: 10px 17px;
+  background: #258f81;
+  color: #fff;
+  border: 1px solid #23897e;
+  border-radius: 8px;
+  box-shadow: 0 7px 16px rgb(24 143 126 / 9%);
+}
+.workdayBrief a:hover { background: #167568; color: #fff; }
+.workdayBrief a:focus-visible { outline: 3px solid #1d9588; outline-offset: 4px; }
+.kpiGrid { gap: 15px; }
+.kpiCard {
+  min-height: 146px;
+  padding: 21px 20px 18px;
+  border: 1px solid #dcece5;
+  border-radius: 14px;
+  color: #30564a;
+  background: #fff;
+  box-shadow: 0 8px 24px rgb(38 100 75 / 4%);
+  transition: border-color 170ms ease, box-shadow 170ms ease, transform 170ms ease;
+}
+.kpiCard:hover,.kpiCard:focus-visible {
+  border-color: #afd9ca;
+  box-shadow: 0 14px 28px rgb(35 99 80 / 9%);
+}
+.kpiCard p { color: #536f64; font-size: .75rem; font-weight: 730; }
+.kpiCard strong {
+  color: #285747;
+  font-family: "Manrope", "DM Sans", sans-serif;
+  font-size: clamp(1.6rem, 2.5vw, 2.15rem);
+  font-weight: 810;
+  letter-spacing: -.065em;
+}
+.kpiCard span:not(.kpiGo) { color: #557066; font-size: .75rem; }
+.kpiCard .kpiGo { color: #24978b; }
+.kpi_warning { border-left: 3px solid #c59045; }
+.kpi_danger { border-left: 3px solid #c75a61; }
+.kpi_warning strong { color: #885e26; }
+.kpi_danger strong { color: #b3424c; }
+.card {
+  border: 1px solid #dfece6;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 7px 24px rgb(34 99 74 / 4%);
+}
+.cardHeader {
+  min-height: 89px;
+  padding: 20px 23px;
+  border-bottom: 1px solid #e6efea;
+}
+.cardHeader h2 {
+  color: #2b554a;
+  font-family: "Manrope", "DM Sans", sans-serif;
+  font-size: 1.06rem;
+  font-weight: 800;
+}
+.cardHeader p:last-child:not(.cardEyebrow) {
+  color: #566f64;
+  font-size: .76rem;
+  line-height: 1.6;
+}
+.textLink {
+  min-height: 44px;
+  color: #217c6f;
+  font-weight: 760;
+}
+.textLink:hover { color: #0d7266; background: #e9f8f1; }
+.attentionCard { border-top: 3px solid #2eaa96; }
+.attentionRow,.scheduleRow,.qualityRow {
+  min-height: 73px;
+  padding: 15px 22px;
+  border-color: #e8f0ec;
+  transition: background-color 140ms ease;
+}
+.attentionRow:hover,.scheduleRow:hover,.qualityRow:hover { background: #f0faf6; }
+.attentionCopy strong,.scheduleCopy strong,.qualityRow strong {
+  color: #2d5149;
+  font-size: .82rem;
+  font-weight: 740;
+}
+.attentionCopy small,.scheduleCopy small,.qualityRow small {
+  color: #536b61;
+  font-size: .75rem;
+}
+.scheduleTime { color: #326354; font-weight: 780; }
+.scheduleMarker { background: #1ba18d; box-shadow: 0 0 0 4px #e0f7ee; }
+.pipelineItem {
+  min-height: 126px;
+  padding: 23px 22px;
+  border-color: #e5efe9;
+}
+.pipelineItem:hover { background: #f0faf6; }
+.pipelineItem span { color: #638174; }
+.pipelineItem strong {
+  color: #2b6655;
+  font-family: "Manrope", "DM Sans", sans-serif;
+  font-size: 1.84rem;
+  font-weight: 810;
+}
+.pipelineItem small { color: #557066; }
+.quickActions { gap: 9px; border-color: #e1ede7; }
+.quickActions > span { color: #658477; font-size: .75rem; font-weight: 820; }
+.quickActions a {
+  min-height: 44px;
+  border-color: #cee4d9;
+  background: #fff;
+  color: #3a7462;
+  font-weight: 760;
+}
+.quickActions a:hover { background: #ebf9f2; color: #157c66; }
+.emptyBlock > span { background: #e2f7eb; color: #21836b; }
+.emptyBlock strong { color: #2c594b; }
+.emptyBlock p { color: #526d61; }
+@media (max-width: 1230px) {
+  .workdayBrief { grid-template-columns: minmax(0,1fr) auto; }
+  .briefingLabel { grid-column: 1 / -1; }
+}
+@media (max-width: 700px) {
+  .dashboard { gap: 16px; }
+  .pageHeader h1 { font-size: clamp(2rem, 8vw, 2.55rem); }
+  .workdayBrief { grid-template-columns: 1fr; padding: 20px; }
+  .briefingLabel { grid-column: 1; }
+  .workdayBrief a { justify-self: start; }
+  .kpiCard { min-height: 137px; }
+  .cardHeader { padding: 17px; }
+  .attentionRow,.scheduleRow,.qualityRow { padding: 14px 16px; }
+}
+@media (max-width: 470px) {
+  .kpiGrid { gap: 9px; }
+  .kpiCard { min-height: 127px; padding: 16px 13px; }
+  .kpiCard strong { font-size: 1.5rem; }
+  .pipelineItem { min-height: 90px; padding: 17px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .kpiCard,.attentionRow,.scheduleRow,.qualityRow,.workdayBrief a { transition: none !important; }
+  .kpiCard:hover { transform: none !important; }
+}

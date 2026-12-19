@@ -1,0 +1,436 @@
+# ServiceDesk AI — Dedicated Coordinator Ledger
+
+Date: 2026-10-04  
+Coordinator branch: `feat/servicedesk-v1-integrate`  
+Coordinator role: dedicated GPT-5.6 Sol planning/integration controller.  
+Execution rule: GPT Runtime Machine only; no samai, samvr, SSH/local devices, self-hosted runners, or GitHub Actions without separate owner authorization.
+
+## Governing sources read
+Repository:
+- `AGENTS.md`
+- `docs/execution/coordinator-four-chat-20261004.md`
+- `docs/execution/throughput-recovery-20261004.md`
+- `docs/taskboard.md`
+- `docs/contracts-v1.md`
+- current lane ledgers/plans and current source needed for Cycle 1
+
+Approved project artifacts:
+- ServiceDesk AI Product Specification V2.0
+- ServiceDesk AI V1 Implementation Plan
+
+The approved scope remains a real V1 cleaning-operations product from enquiry through quote, scheduling, crew execution, payment and recurrence. PostgreSQL is business authority; provider/AI/UI layers do not grant authorization or mutate business truth directly.
+
+## Latest reconciled branch heads before final Cycle 1 pin
+| Ref | SHA | Coordinator ruling |
+| --- | --- | --- |
+| `feat/servicedesk-v1-integrate` | `71e0579869694bf6db8de5660e16f21df390a3e3` before Worker-2 packet revision | coordinator docs only beyond prior application state |
+| `feat/servicedesk-v1-core` | `4704a48eadd912f38ce9c981b583c9924bb62c79` | no Cycle 1 receipt yet |
+| `feat/servicedesk-v1-connectors` | `3f1214cac4fdb4ebf0ac3128197d4e5c7d442a5a` | legitimate newer connector repair/source must be preserved; historical samvr PASS is not accepted for current Runtime gate |
+| `feat/servicedesk-v1-product` | `1345ed36455e415cc4acc7a0c9fb145866dc95bc` | no Cycle 1 receipt yet; current props-only work remains unverified |
+
+No `docs/execution/receipts/` directory was present on any of the three worker branches at this reconciliation point.
+
+## GPT Runtime failure observed by coordinator
+The coordinator attempted a fresh Runtime checkout and package-manager recovery. Observed failures include:
+
+```text
+git clone / git ls-remote:
+Could not resolve host: github.com
+
+getent hosts github.com:
+no result
+
+getent hosts registry.npmjs.org:
+no result
+
+corepack prepare pnpm@10.17.1 --activate:
+failed while requesting https://registry.npmjs.org/pnpm/-/pnpm-10.17.1.tgz
+
+curl https://registry.npmjs.org/pnpm:
+Could not resolve host: registry.npmjs.org
+```
+
+Runtime toolchain observed:
+- Node `v22.16.0`
+- npm `10.9.2`
+- Corepack `0.32.0`
+- global TypeScript available, but no usable project checkout/dependency tree/test runner
+
+Therefore this coordinator pass executed no project typecheck, Vitest, lint, build, database reset, or browser proof. This is `CONFIGURATION_BLOCKED` execution evidence, not PASS.
+
+## Fresh lane evidence inventory
+
+### Worker 1 / Core
+Current core work includes request/quote/capacity/visit/ledger-outbox-attention implementation and tests. The global/core historical taskboard records those features as implementation-rich but missing a current full Runtime gate and real DB reset proof.
+
+Cycle 1 therefore prioritizes:
+1. Runtime install/typecheck/domain/db verification;
+2. repair only reproduced Core-owned failures;
+3. operations repository idempotency/retry/attention seam hardening;
+4. an exact receipt.
+
+No later field/quality/subscription expansion is authorized in Cycle 1.
+
+### Worker 2 / Connectors/AI
+The connector branch moved after the initial packet draft to `3f1214cac4fdb4ebf0ac3128197d4e5c7d442a5a`.
+
+Its lane ledger records a historical `samvr` run reporting:
+- typecheck PASS;
+- provider fixture suite PASS;
+- AI fixture suite PASS;
+after connector-owned repairs.
+
+Because `docs/execution/coordinator-four-chat-20261004.md` now mandates GPT Runtime only, that local-device execution is not accepted as the current integration gate. The repaired source itself is legitimate and must not be discarded.
+
+Current WhatsApp source inspection confirms:
+- stable inbound `receiptKey`;
+- normalization for text/media/unsupported;
+- durable inbox store/persistence batch;
+- durable provider handler that verifies, parses, persists and ACKs;
+- no explicit idempotent processor handoff after persistence.
+
+Worker-2 Cycle 1 was revised at integration commit `c5acbb9270a0a8cb6d0a3f466479d990eb087cb7` to:
+1. re-prove current head in GPT Runtime;
+2. repair only reproduced Worker-2 failures;
+3. if green, add the idempotent inbound processor port;
+4. compose persistence → processor → ACK;
+5. run provider/AI regression and publish a receipt.
+
+### Worker 3 / Product/UI
+Product ledger records E01 and props-only E02 as authored but unverified:
+- `RequestSummaryPreview` is DTO-driven;
+- fixture ownership is isolated in the fixture wrapper;
+- enquiry/request actions remain disabled preview state;
+- no server wiring has been introduced;
+- tests/build/browser proof were not executed because the prior Runtime had no checkout/pnpm/DNS.
+
+Cycle 1 keeps server actions blocked until exact shared facade/read signatures are accepted.
+
+## Cycle 1 canonical packets
+| Worker | Packet path | Packet publication/revision commit | First task |
+| --- | --- | --- | --- |
+| Worker 1 Core | `docs/execution/batches/cycle-1-worker-1.md` | `ec8ca692b5cde4e535cb9e18a9f139660a73abc8` | `CYCLE-1-W1-T1` |
+| Worker 2 Connectors/AI | `docs/execution/batches/cycle-1-worker-2.md` | `c5acbb9270a0a8cb6d0a3f466479d990eb087cb7` | `CYCLE-1-W2-T1` |
+| Worker 3 Product/UI | `docs/execution/batches/cycle-1-worker-3.md` | `8cab090347c011845154287fd714d6892f5ab0d7` | `CYCLE-1-W3-T1` |
+
+Workers must retrieve the packet at the final pinned integration ref supplied by the coordinator, not from an earlier moving branch snapshot.
+
+## Coordinator decisions
+1. No application lane is integrated yet. No Cycle 1 worker receipt exists, and this coordinator Runtime cannot execute the required review tests.
+2. Existing worker source is preserved. No reset/rebase/force-push.
+3. Worker 2 historical samvr evidence remains historical only and cannot satisfy the Runtime-only gate.
+4. Missing live provider credentials do not block compilation/unit/provider-contract review. Missing executable compile/test proof does block accepted integration.
+5. Worker 3 must keep fixture actions visibly disabled until accepted server signatures exist.
+6. Worker 1 must finish the core verification/operations seam batch before later scope.
+7. When any receipt arrives, review/integrate that worker immediately and issue its next batch without waiting for the other two.
+
+## Ten-batch horizon candidates
+Only Cycle 1 is frozen. Later candidates remain dependency-gated:
+- Worker 1: C2 shared read/facade decisions; C3 payment ledger/outbox integration; C4 jobs/retry; C5 inbox/takeover storage; C6 field/crew; C7 recurrence; C8 invoice/quality/attention; C9 reports/billing; C10 release regression.
+- Worker 2: C2 durable inbound completion; C3 outbound/status composition; C4 Google Calendar store/reconcile; C5 payment bridge; C6 email receipts; C7 AI guarded facade; C8 webhook/n8n retries; C9 controlled provider proof; C10 cross-provider closure.
+- Worker 3: C2 server-backed request/quote after accepted signatures; C3 inbox/takeover UI; C4 quote approval/checkout UI; C5 portal/calendar; C6 crew checklist/evidence; C7 CRM/recurrence/preferences; C8 invoice/recovery/quality; C9 reports/settings/mobile; C10 tour/presentation/browser evidence.
+
+## Receipt handling protocol
+When a worker receipt arrives:
+1. Refresh worker branch head and compare it to receipt final SHA.
+2. Verify range and owned paths.
+3. Review risky semantics from actual source.
+4. Execute the focused gate in GPT Runtime.
+5. If Runtime remains blocked, keep the candidate unaccepted and record exact failure.
+6. If adequate executable proof exists, merge sequentially into integration, run combined checks as needed, record worker SHA → integration SHA, and push.
+7. Immediately publish that worker's next source-derived packet; do not wait for the other workers unless a real shared dependency requires it.
+
+## Current integration state
+- Coordinator planning packets are durable on GitHub.
+- No worker application range has been accepted or integrated in this Cycle 1 coordinator pass.
+- No current Runtime PASS, provider proof, DB proof, build proof, or browser proof is claimed.
+
+
+## Cycle 1 receipt reconciliation — 2026-10-04
+
+All three Cycle 1 worker receipts were received and verified against their supplied final SHAs.
+
+| Worker | Final SHA | Range from observed start | Application/source delta | Receipt state |
+| --- | --- | --- | --- | --- |
+| Worker 1 Core | `971225ef8f6fb1b93e26139fb66259373c6557f2` | 1 commit ahead of `4704a48eadd912f38ce9c981b583c9924bb62c79` | none; receipt only | `BLOCKED` |
+| Worker 2 Connectors/AI | `a9fc2de46ce63b44b394718edc98e0dc07a4a354` | 1 commit ahead of `3f1214cac4fdb4ebf0ac3128197d4e5c7d442a5a` | none; receipt only | `BLOCKED` |
+| Worker 3 Product/UI | `7857818c57634bb925549ea52fd380b031d426e1` | 1 commit ahead of `1345ed36455e415cc4acc7a0c9fb145866dc95bc` | none; receipt only | `BLOCKED` |
+
+The only changed file in each worker range is its corresponding `docs/execution/receipts/worker-*-cycle-1.md`. No Cycle 1 application code, tests, migrations, provider code, or Product/UI source was produced.
+
+Coordinator independently reproduced the shared GPT Runtime blocker after receipt arrival:
+
+```text
+git ls-remote https://github.com/SaamVR/ServiceDesk.git feat/servicedesk-v1-integrate
+fatal: unable to access 'https://github.com/SaamVR/ServiceDesk.git/': Could not resolve host: github.com
+
+corepack prepare pnpm@10.17.1 --activate
+Internal Error: request to https://registry.npmjs.org/pnpm/-/pnpm-10.17.1.tgz failed
+
+pnpm --version
+command unavailable
+```
+
+Therefore the three receipts represent one shared infrastructure condition: `GPT_RUNTIME_GIT_DNS_AND_PACKAGE_MANAGER_BLOCKED`. They are not evidence of three independent code failures.
+
+Coordinator rulings:
+1. No worker application range is accepted or merged from Cycle 1 because there is no new application range to merge and no executable Runtime gate.
+2. The three receipt documents are copied onto the integration branch as durable evidence.
+3. Existing legitimate Core, Connectors/AI, and Product/UI source remains preserved on each worker branch.
+4. Historical samvr proof remains non-qualifying for the current Runtime-only gate.
+5. Cycle 2 is a recovery continuation: retry the Runtime gate from each latest worker head; only after it becomes executable may the deferred substantive slices continue.
+6. Do not burn repeated worker cycles on identical DNS-only checks if the Runtime environment is unchanged. A fresh worker run may proceed only when it can at least establish source/package access or when a new Runtime instance is being tested for recovery.
+
+
+## Cycle 2 recovery continuation packets
+
+Published after Cycle 1 closeout:
+- Worker 1 Core: `docs/execution/batches/cycle-2-worker-1.md` — publication commit `022316675987a2ee8c9c1ad5e745482c64755336`
+- Worker 2 Connectors/AI: `docs/execution/batches/cycle-2-worker-2.md` — publication commit `466f36da3a133353875875f184793ce00288f15b`
+- Worker 3 Product/UI: `docs/execution/batches/cycle-2-worker-3.md` — publication commit `7cfe0ae7d506d1c44a198cc0e1296682680a590a`
+
+Cycle 2 is intentionally recovery-gated. If a fresh GPT Runtime can establish GitHub and npm access, each worker continues immediately into its deferred substantive work. If the same infrastructure failure persists, workers must not create untestable application changes; they perform the packet's bounded static readiness fallback and publish a receipt.
+
+
+## Cycle 2 closeout and Runtime outage pivot
+
+Cycle 2 receipts were received from all three workers:
+
+| Worker | Cycle 2 final SHA | Result |
+| --- | --- | --- |
+| Worker 1 Core | `c8f6239db5062a6e7306de1c70686b3e0ac7dfd0` | `BLOCKED`; receipt-only; static operations map completed |
+| Worker 2 Connectors/AI | `a43840d8e1f3d3da6ab0c212966bb2064de837a1` | `BLOCKED`; receipt-only; detailed WhatsApp implementation map completed |
+| Worker 3 Product/UI | `739a60b9c170f97cc67137744e9aaf0927c2852d` | `BLOCKED`; receipt-only; Product route/view-model readiness map completed |
+
+The same infrastructure failure persisted across two complete cycles. Repeating the same DNS/package-manager gate is no longer the default execution strategy.
+
+### Outage-mode capability verified by coordinator
+
+GPT Runtime still provides:
+- Node 22;
+- global TypeScript;
+- global `ts-node`;
+- writable `/mnt/data`.
+
+Connected GitHub access can read exact branch files and recursive Git trees and can perform durable branch writes.
+
+The coordinator executed package-free scratch harnesses in GPT Runtime and observed:
+- `OFFLINE_CORE_HARNESS_PASS`;
+- `OFFLINE_WHATSAPP_HARNESS_PASS`;
+- corrected retry-safe WhatsApp design: `OFFLINE_WHATSAPP_RETRY_SAFE_PASS`;
+- `OFFLINE_PRODUCT_REPORTING_HARNESS_PASS`.
+
+The WhatsApp review found and corrected a material design flaw before implementation: processing only persistence-`INSERTED` records would lose downstream work after a processor failure because the provider retry would persist as `DUPLICATE` and could be falsely ACKed. Cycle 3 therefore requires an idempotent processor keyed by the existing durable `receiptKey` and processing of every durably persisted processable record, including provider duplicates.
+
+### New governing outage document
+
+`docs/execution/runtime-outage-mode-20261004.md`
+
+Outage-mode Runtime harness proof may support `IMPLEMENTED` for bounded pure TypeScript logic. It does not independently support `CONTRACT_TESTED`, `PROVIDER_VERIFIED`, or `OPERATIONS_VERIFIED`. The canonical pnpm/Vitest/typecheck/build/browser gate remains `CONFIGURATION_BLOCKED` until normal source/package access returns.
+
+## Cycle 3 packets
+
+- Worker 1 Core: `docs/execution/batches/cycle-3-worker-1.md`
+- Worker 2 Connectors/AI: `docs/execution/batches/cycle-3-worker-2.md`
+- Worker 3 Product/UI: `docs/execution/batches/cycle-3-worker-3.md`
+
+Cycle 3 is substantive outage-mode work, not another DNS-only recovery cycle.
+
+
+## Cycle 3 partial reconciliation — Workers 1 and 3
+
+Received and reviewed:
+- Worker 1 Core final SHA `ef19a54e325d4e9ed9baa390a4316e097dbba923`
+- Worker 3 Product/UI final SHA `caea4ba4bc7e7a3ebb1cedd30e25de044179542d`
+
+Both reported `IMPLEMENTED` with canonical gate `CONFIGURATION_BLOCKED`.
+
+Coordinator review:
+- Worker 1 range is ownership-clean: only `tests/db/operations-commands.test.ts`, `tests/db/runtime-outage-operations-harness.ts`, and its receipt changed.
+- Worker 3 range is ownership-clean: `src/features/reports/view-models.ts`, reporting canonical tests, Product outage harness, and its receipt changed.
+- Coordinator independently executed Worker 1 operations semantics under Runtime ts-node: PASS.
+- Coordinator independently executed the Worker 3 reporting truth-boundary behavior under Runtime ts-node: PASS.
+- Canonical pnpm/Vitest/typecheck/lint/build/browser proof remains unavailable and therefore no `CONTRACT_TESTED`, `OPERATIONS_VERIFIED`, or browser/build claim is promoted.
+
+### Canonical integration prerequisite finding
+
+The canonical integration branch does not yet contain the historical Core/Product lane baseline files required by these Cycle 3 deltas. Copying only the Cycle 3 files would create incomplete/dangling source and test dependencies.
+
+Therefore the bounded Cycle 3 implementations are accepted at lane proof level `IMPLEMENTED`, but are not copied piecemeal into canonical integration.
+
+### Outage integration candidate
+
+Created provisional branch:
+`feat/servicedesk-v1-outage-candidate`
+
+Candidate checkpoint:
+`6d74ea7d74f87525df73bc72367c7084b77e86b3`
+
+Construction:
+- based on coordinator integration checkpoint `df20d4c0fb17b5e5ab7df59b6bd25bf7f7ce8d58`;
+- overlays only Worker 1-owned Core paths from `ef19a54e325d4e9ed9baa390a4316e097dbba923`;
+- overlays only Worker 3-owned Product/UI paths from `caea4ba4bc7e7a3ebb1cedd30e25de044179542d`;
+- coordinator/shared contracts/package/deployment/docs paths are not taken from worker branches.
+
+Key Cycle 3 blobs on the candidate were compared to worker final heads and match exactly.
+
+This candidate is explicitly provisional/unverified. It is the place to reconcile lane baselines during the Runtime outage without falsely marking canonical integration as fully tested.
+
+Worker 2 remains independent and was not blocked or rewritten by this reconciliation.
+
+
+## Cycle 3 complete reconciliation
+
+Worker 2 final receipt was subsequently published at:
+`af47a5623232c96062a06323b884b35801f41f0b`
+
+Coordinator ownership review from `a43840d8e1f3d3da6ab0c212966bb2064de837a1` to Worker 2 final head:
+- only Worker-2-owned durable WhatsApp source, provider tests, outage harness, and receipt changed;
+- no shared contracts, package files, shared barrels, Core, Product/UI, or coordinator docs changed.
+
+Coordinator independently executed the retry-safe durable inbound semantics in GPT Runtime with ts-node:
+`coordinator whatsapp retry-safe harness PASS`.
+
+Worker 2 is accepted at outage proof level `IMPLEMENTED`.
+Canonical provider/AI/typecheck gate remains `CONFIGURATION_BLOCKED`.
+No `CONTRACT_TESTED` or `PROVIDER_VERIFIED` claim is made.
+
+The provisional outage candidate was extended with the complete Worker-2-owned Connector/AI snapshot.
+
+Current outage candidate checkpoint:
+`f77f18ca2fe06a744398bcc4ba5dd6804d06b1e5`
+
+The candidate now carries complete owned snapshots for:
+- Worker 1 Core at Cycle 3 final;
+- Worker 2 Connectors/AI at Cycle 3 final;
+- Worker 3 Product/UI at Cycle 3 final;
+while retaining coordinator-owned shared files from the integration branch.
+
+This branch remains provisional and must pass the canonical catch-up gate before promotion.
+
+## Cycle 4 dispatch
+
+Published:
+- Worker 1: `docs/execution/batches/cycle-4-worker-1.md` — DST-safe weekly recurrence.
+- Worker 2: `docs/execution/batches/cycle-4-worker-2.md` — durable WhatsApp backend error-detail redaction.
+- Worker 3: `docs/execution/batches/cycle-4-worker-3.md` — invoice progress/final-receipt truth hardening.
+
+All three remain bounded Runtime Outage Mode slices and require only one quick normal network recovery probe before package-free execution.
+
+
+## Cycle 3 integration — outage-mode IMPLEMENTED slices
+
+All three Cycle 3 workers returned `STATE=IMPLEMENTED` with `CANONICAL_GATE=CONFIGURATION_BLOCKED`.
+
+Coordinator reviewed the exact worker ranges and integrated only the minimal dependency closures exercised by the outage-mode harnesses. Whole historical worker branches were not merged.
+
+| Worker | Worker final SHA | Accepted integration completion SHA | Proof ruling |
+| --- | --- | --- | --- |
+| Worker 1 Core | `ef19a54e325d4e9ed9baa390a4316e097dbba923` | `431abc17dfebdf3e5685f6f3acf84f6551de6dfa` | `IMPLEMENTED`; canonical Vitest/typecheck/DB gate still `CONFIGURATION_BLOCKED` |
+| Worker 2 Connectors/AI | `af47a5623232c96062a06323b884b35801f41f0b` | `33fc991c095871dc935a821fee2cb90b03136001` | `IMPLEMENTED`; canonical provider/AI/typecheck gate still `CONFIGURATION_BLOCKED`; no `PROVIDER_VERIFIED` |
+| Worker 3 Product/UI | `caea4ba4bc7e7a3ebb1cedd30e25de044179542d` | `b585ad94d73c0ac43a95edf8369bcf7e4c618d5c` | `IMPLEMENTED`; canonical Product/build/browser gate still `CONFIGURATION_BLOCKED` |
+
+Blob-for-blob verification:
+- Worker 1 integrated closure matched Worker 1 final evidence.
+- Worker 2 integrated connector/handler/test closure matched Worker 2 final evidence.
+- Worker 3 integrated pure view-model/test closure matched Worker 3 final evidence.
+
+### Integrated Cycle 3 behavior
+
+Worker 1:
+- operations domain/repository seam added to integration;
+- canonical regression cases for ledger idempotency, terminal outbox failure, attention idempotency and repository failure propagation;
+- package-free outage harness.
+
+Worker 2:
+- durable WhatsApp inbox persistence record outcomes;
+- idempotent inbound processor keyed by existing durable receipt identity;
+- retry-safe persist → process → ACK composition;
+- processor failure is retryable and not acknowledged;
+- provider duplicate still reaches idempotent processor so failed processing can recover on retry;
+- canonical provider tests + package-free outage harness.
+
+Worker 3:
+- pure request/operations/schedule/reporting view-model closure;
+- reporting conversion bounded by supplied request truth;
+- orphan visit request IDs cannot inflate conversion;
+- duplicate visits cannot double-count request conversion;
+- scheduled capacity still derives from supplied visit records;
+- canonical regression cases + package-free outage harness.
+
+No Cycle 3 slice is promoted to `CONTRACT_TESTED`, `PROVIDER_VERIFIED`, or `OPERATIONS_VERIFIED` while the canonical pnpm/Vitest/typecheck/build/browser stack remains unavailable.
+
+## Cycle 4 source-derived targets
+
+Published:
+- `docs/execution/batches/cycle-4-worker-1.md` — Core capacity temporal/hold safety.
+- `docs/execution/batches/cycle-4-worker-2.md` — WhatsApp delivery FAILED terminal-state monotonicity.
+- `docs/execution/batches/cycle-4-worker-3.md` — Product checkout/invoice receipt truth boundaries.
+
+Workers make one quick normal recovery probe and then use Runtime Outage Mode if the same infrastructure condition remains. Cycle 4 is substantive implementation work, not another DNS-only cycle.
+
+
+## Cycle 4 integration and High-Throughput Mode v2
+
+Cycle 4 worker finals:
+- W1 Core: `6c062755a8d5f5e75051527a71687b98fa3070d7`
+- W2 Connectors/AI: `cd702409b15ac659d2296aa3c5e00bdbacfe5f93`
+- W3 Product/UI: `eeed52256937d520c37921228402e287b31e1c8e`
+
+All three reported:
+- `STATE=IMPLEMENTED`
+- `CANONICAL_GATE=CONFIGURATION_BLOCKED`
+
+Accepted integration commits:
+- W1 Cycle 4 capacity temporal safety: `d3dac8e65366e491f5358eec5017fb5872ebf4b1`
+- W2 Cycle 4 WhatsApp delivery-state monotonicity: `e73ea0778142d9fbe326fe1a5de68a2a1b79460c`
+- W3 Cycle 4 payment receipt truth boundaries: `9154e5a0778c78480cabb81871c7f5ac773d0d88`
+
+Tree-level blob verification after integration:
+- W1 Cycle 4 accepted closure: MATCH
+- W2 Cycle 4 accepted closure: MATCH
+- W3 Cycle 4 accepted closure: MATCH
+
+Proof remains `IMPLEMENTED`; no Cycle 4 slice is promoted beyond the outage-mode evidence level while the canonical package gate is unavailable.
+
+### Throughput diagnosis
+
+Cycles 3–4 proved the outage execution mechanism works, but throughput remained inefficient because each run carried only one narrow behavior cluster and repeated too much startup/receipt overhead.
+
+Effective from Cycle 5:
+- `docs/execution/high-throughput-mode-v2-20261004.md`
+- `docs/execution/ten-run-horizon-cycle5-14.md`
+
+New worker policy:
+- workload sized for ~20–30 minutes active implementation when runtime/model permits;
+- >=5 substantive slices before normal return;
+- 5–8 READY slices + 2–4 FALLBACK slices;
+- one recovery probe only;
+- fast-start document set rather than rereading long coordinator packet;
+- 2–3 grouped implementation commits + compact receipt;
+- continue automatically into FALLBACK if READY finishes;
+- receipt-only runs are not acceptable while owned package-free work exists.
+
+New coordinator policy:
+- no all-workers barrier;
+- integrate any returned lane immediately;
+- immediately promote that lane's preplanned backup;
+- refresh and prepare the next backup from the 10-run horizon;
+- use range compare + blob/tree integration rather than whole divergent branch merge.
+
+### Active Cycle 5
+
+- W1: `docs/execution/batches/cycle-5-worker-1.md`
+  - request validation, visitor lifecycle authority, quote identity/expiry, visit scope/time integrity, combined harness.
+- W2: `docs/execution/batches/cycle-5-worker-2.md`
+  - acceptance conflict, outbound identity/content, template validation, media safety, queued/latest identity, combined harness.
+- W3: `docs/execution/batches/cycle-5-worker-3.md`
+  - quote approval truth, onboarding completeness, recovery readiness, connector proof, quality eligibility, communication provider truth, combined harness.
+
+### Prepared Cycle 6 backup
+
+- W1: `docs/execution/batches/cycle-6-worker-1.md` — repository trust boundaries.
+- W2: `docs/execution/batches/cycle-6-worker-2.md` — WhatsApp transport/recovery hygiene.
+- W3: `docs/execution/batches/cycle-6-worker-3.md` — Product cross-record/live-provider consistency.
+
+Cycles 7–14 are queued thematically in the ten-run horizon and will be source-refreshed as each lane advances.

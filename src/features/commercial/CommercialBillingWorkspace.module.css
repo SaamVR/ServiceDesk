@@ -1,0 +1,923 @@
+.workspace {
+  display: grid;
+  gap: 18px;
+  margin-bottom: 22px;
+  padding: 20px;
+  border: 1px solid var(--app-border);
+  border-radius: 12px;
+  background: var(--app-surface);
+}
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--app-border);
+}
+
+.header > div:first-child {
+  min-width: 0;
+  display: grid;
+  gap: 5px;
+}
+
+.header h2,
+.sectionHeading h3,
+.draftHeader h4 {
+  margin: 0;
+  color: var(--app-text);
+}
+
+.header h2 {
+  font-size: 1.15rem;
+  letter-spacing: -.025em;
+}
+
+.header p,
+.sectionHeading p,
+.formFooter p,
+.draftFooter p,
+.collection p,
+.readiness p,
+.empty p {
+  margin: 0;
+  color: var(--app-text-muted);
+  line-height: 1.5;
+}
+
+.header > div:first-child > p:last-child {
+  max-width: 760px;
+  font-size: 0.75rem;
+}
+
+.eyebrow,
+.sectionEyebrow {
+  margin: 0 !important;
+  color: var(--app-accent-hover) !important;
+  font-size: 0.75rem !important;
+  font-weight: 800;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+.headerMetrics {
+  min-width: min(100%, 420px);
+  display: grid;
+  grid-template-columns: repeat(4, minmax(72px, 1fr));
+  border: 1px solid var(--app-border);
+  border-radius: 9px;
+  overflow: hidden;
+}
+
+.headerMetrics span {
+  min-width: 0;
+  display: grid;
+  gap: 2px;
+  padding: 9px 10px;
+  border-right: 1px solid var(--app-border);
+  color: var(--app-text-muted);
+  font-size: 0.75rem;
+}
+
+.headerMetrics span:last-child {
+  border-right: 0;
+}
+
+.headerMetrics strong {
+  color: var(--app-text);
+  font-size: .78rem;
+}
+
+.accountingPanel {
+  display: grid;
+  gap: 12px;
+  padding: 14px 16px;
+  border: 1px solid var(--app-border);
+  border-radius: 10px;
+  background: var(--app-surface);
+}
+
+.accountingBody {
+  display: grid;
+  gap: 10px;
+}
+
+.accountingConnection {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.accountingConnection > div {
+  min-width: 0;
+  display: grid;
+  gap: 2px;
+}
+
+.accountingConnection span,
+.accountingMetrics span {
+  color: var(--app-text-muted);
+  font-size: 0.75rem;
+}
+
+.accountingConnection strong {
+  overflow: hidden;
+  color: var(--app-text);
+  font-size: 0.75rem;
+  text-transform: capitalize;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.accountingMetrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border: 1px solid var(--app-border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.accountingMetrics > div {
+  display: grid;
+  gap: 2px;
+  padding: 9px 11px;
+  border-right: 1px solid var(--app-border);
+  background: var(--app-surface-subtle);
+}
+
+.accountingMetrics > div:last-child {
+  border-right: 0;
+}
+
+.accountingMetrics strong {
+  color: var(--app-text);
+  font-size: 0.75rem;
+}
+
+.accountingBackfill {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 4px 16px;
+  align-items: center;
+  padding: 10px 12px;
+  border: 1px solid var(--app-border);
+  border-radius: 8px;
+  background: var(--app-surface-subtle);
+}
+
+.accountingBackfill > div:first-child {
+  min-width: 0;
+  display: grid;
+  gap: 2px;
+}
+
+.accountingBackfill span {
+  color: var(--app-text-muted);
+  font-size: 0.75rem;
+}
+
+.accountingBackfill strong {
+  color: var(--app-text);
+  font-size: 0.75rem;
+}
+
+.accountingBackfillStats {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 5px 10px;
+}
+
+.accountingBackfill p {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: var(--app-text-muted);
+  font-size: 0.75rem;
+  line-height: 1.45;
+}
+
+.accountingNote,
+.accountingEmpty p {
+  margin: 0;
+  color: var(--app-text-muted);
+  font-size: 0.75rem;
+  line-height: 1.5;
+}
+
+.accountingEmpty {
+  display: grid;
+  gap: 3px;
+  padding: 12px 13px;
+  border: 1px dashed var(--app-border);
+  border-radius: 8px;
+  background: var(--app-surface-subtle);
+}
+
+.accountingEmpty strong {
+  color: var(--app-text);
+  font-size: 0.75rem;
+}
+
+.costPanel {
+  display: grid;
+  gap: 12px;
+  padding: 14px 16px;
+  border: 1px solid var(--app-border);
+  border-radius: 10px;
+  background: var(--app-surface);
+}
+
+.costBody {
+  display: grid;
+  gap: 10px;
+}
+
+.costMeta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+}
+
+.costMeta span,
+.costSummaryRow span {
+  color: var(--app-text-muted);
+  font-size: 0.75rem;
+}
+
+.costMeta strong,
+.costSummaryRow strong {
+  color: var(--app-text);
+}
+
+.costSummaryGrid {
+  display: grid;
+  gap: 7px;
+}
+
+.costSummaryRow {
+  display: grid;
+  grid-template-columns: minmax(60px, .45fr) minmax(120px, 1fr) minmax(120px, 1fr);
+  gap: 10px;
+  align-items: center;
+  padding: 9px 11px;
+  border: 1px solid var(--app-border);
+  border-radius: 8px;
+  background: var(--app-surface-subtle);
+}
+
+.costSummaryRow strong {
+  font-size: 0.75rem;
+}
+
+.costEmpty {
+  display: grid;
+  gap: 3px;
+  padding: 12px 13px;
+  border: 1px dashed var(--app-border);
+  border-radius: 8px;
+  background: var(--app-surface-subtle);
+}
+
+.costEmpty strong {
+  color: var(--app-text);
+  font-size: 0.75rem;
+}
+
+.costEmpty p,
+.costNote {
+  margin: 0;
+  color: var(--app-text-muted);
+  font-size: 0.75rem;
+  line-height: 1.5;
+}
+
+.profitabilityPanel {
+  display: grid;
+  gap: 12px;
+  padding: 14px 16px;
+  border: 1px solid var(--app-border);
+  border-radius: 10px;
+  background: var(--app-surface);
+}
+
+.profitabilityBody {
+  display: grid;
+  gap: 10px;
+}
+
+.profitabilityMeta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+}
+
+.profitabilityMeta span,
+.profitabilityCoverage span,
+.profitabilityAdjustments span {
+  color: var(--app-text-muted);
+  font-size: 0.75rem;
+}
+
+.profitabilityMeta strong {
+  color: var(--app-text);
+}
+
+.profitabilityList {
+  display: grid;
+  gap: 8px;
+}
+
+.profitabilityRow {
+  display: grid;
+  gap: 9px;
+  padding: 11px 12px;
+  border: 1px solid var(--app-border);
+  border-radius: 8px;
+  background: var(--app-surface-subtle);
+}
+
+.profitabilityTitle {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.profitabilityTitle > div {
+  min-width: 0;
+  display: grid;
+  gap: 2px;
+}
+
+.profitabilityTitle strong,
+.profitabilityAdjustments strong {
+  color: var(--app-text);
+  font-size: 0.75rem;
+}
+
+.profitabilityTitle span {
+  color: var(--app-text-muted);
+  font-size: 0.75rem;
+}
+
+.profitabilityMetrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border: 1px solid var(--app-border);
+  border-radius: 7px;
+  overflow: hidden;
+}
+
+.profitabilityMetrics > div {
+  min-width: 0;
+  display: grid;
+  gap: 2px;
+  padding: 8px 10px;
+  border-right: 1px solid var(--app-border);
+}
+
+.profitabilityMetrics > div:last-child {
+  border-right: 0;
+}
+
+.profitabilityMetrics span,
+.profitabilityMetrics small {
+  color: var(--app-text-muted);
+  font-size: 0.75rem;
+}
+
+.profitabilityMetrics strong {
+  overflow: hidden;
+  color: var(--app-text);
+  font-size: 0.75rem;
+  text-overflow: ellipsis;
+}
+
+.profitabilityCoverage {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 12px;
+}
+
+.profitabilityAdjustments,
+.profitabilityEmpty {
+  display: grid;
+  gap: 4px;
+  padding: 11px 12px;
+  border: 1px dashed var(--app-border);
+  border-radius: 8px;
+  background: var(--app-surface-subtle);
+}
+
+.profitabilityAdjustments > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 12px;
+}
+
+.profitabilityAdjustments p,
+.profitabilityEmpty p,
+.profitabilityNote {
+  margin: 0;
+  color: var(--app-text-muted);
+  font-size: 0.75rem;
+  line-height: 1.5;
+}
+
+.profitabilityEmpty strong {
+  color: var(--app-text);
+  font-size: 0.75rem;
+}
+
+.taxPanel {
+  display: grid;
+  gap: 12px;
+  padding: 14px 16px;
+  border: 1px solid var(--app-border);
+  border-radius: 10px;
+  background: var(--app-surface);
+}
+
+.taxBody,
+.taxProfileList,
+.taxCreateForm {
+  display: grid;
+  gap: 10px;
+}
+
+.taxMeta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+}
+
+.taxMeta span,
+.taxProfileDetails span {
+  color: var(--app-text-muted);
+  font-size: 0.75rem;
+}
+
+.taxMeta strong {
+  color: var(--app-text);
+}
+
+.taxProfile {
+  display: grid;
+  gap: 9px;
+  padding: 11px 12px;
+  border: 1px solid var(--app-border);
+  border-radius: 8px;
+  background: var(--app-surface-subtle);
+}
+
+.taxProfileHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.taxProfileHeader > div {
+  min-width: 0;
+  display: grid;
+  gap: 2px;
+}
+
+.taxProfileHeader strong {
+  color: var(--app-text);
+  font-size: 0.75rem;
+}
+
+.taxProfileHeader span {
+  color: var(--app-text-muted);
+  font-size: 0.75rem;
+}
+
+.taxProfileDetails {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 12px;
+}
+
+.taxReviewForm {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px;
+  align-items: end;
+}
+
+.taxRetireForm {
+  justify-self: start;
+}
+
+.taxCreateForm {
+  padding-top: 10px;
+  border-top: 1px solid var(--app-border);
+}
+
+.taxEmpty {
+  display: grid;
+  gap: 3px;
+  padding: 11px 12px;
+  border: 1px dashed var(--app-border);
+  border-radius: 8px;
+  background: var(--app-surface-subtle);
+}
+
+.taxEmpty strong {
+  color: var(--app-text);
+  font-size: 0.75rem;
+}
+
+.taxEmpty p,
+.taxNote {
+  margin: 0;
+  color: var(--app-text-muted);
+  font-size: 0.75rem;
+  line-height: 1.5;
+}
+
+.composer,
+.drafts {
+  display: grid;
+  gap: 14px;
+}
+
+.composer {
+  padding: 16px;
+  border: 1px solid var(--app-border);
+  border-radius: 10px;
+  background: var(--app-surface-subtle);
+}
+
+.sectionHeading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.sectionHeading > div {
+  display: grid;
+  gap: 3px;
+}
+
+.sectionHeading h3 {
+  font-size: .84rem;
+}
+
+.sectionHeading > p {
+  max-width: 520px;
+  font-size: 0.75rem;
+  text-align: right;
+}
+
+.createForm {
+  display: grid;
+  gap: 12px;
+}
+
+.formFooter,
+.draftFooter,
+.collection {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.formFooter p,
+.draftFooter p,
+.collection p {
+  max-width: 720px;
+  font-size: 0.75rem;
+}
+
+.readiness,
+.empty {
+  display: grid;
+  gap: 4px;
+  padding: 14px 15px;
+  border: 1px dashed var(--app-border);
+  border-radius: 9px;
+  background: var(--app-surface-subtle);
+}
+
+.readiness strong,
+.empty strong {
+  color: var(--app-text);
+  font-size: 0.75rem;
+}
+
+.readiness p,
+.empty p {
+  font-size: 0.75rem;
+}
+
+.draftList {
+  display: grid;
+  gap: 12px;
+}
+
+.draftCard {
+  min-width: 0;
+  display: grid;
+  gap: 0;
+  border: 1px solid var(--app-border);
+  border-radius: 10px;
+  background: var(--app-surface);
+  overflow: hidden;
+}
+
+.draftHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 14px 15px 12px;
+}
+
+.draftHeader > div {
+  min-width: 0;
+  display: grid;
+  gap: 3px;
+}
+
+.draftHeader p {
+  margin: 0;
+  color: var(--app-accent-hover);
+  font-size: 0.75rem;
+  font-weight: 760;
+}
+
+.draftHeader h4 {
+  overflow: hidden;
+  font-size: .76rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.draftHeader span {
+  color: var(--app-text-muted);
+  font-size: 0.75rem;
+}
+
+.totals {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-top: 1px solid var(--app-border);
+  border-bottom: 1px solid var(--app-border);
+  background: var(--app-surface-subtle);
+}
+
+.totals > div {
+  min-width: 0;
+  display: grid;
+  gap: 2px;
+  padding: 9px 12px;
+  border-right: 1px solid var(--app-border);
+}
+
+.totals > div:last-child {
+  border-right: 0;
+}
+
+.totals span {
+  color: var(--app-text-muted);
+  font-size: 0.75rem;
+}
+
+.totals strong {
+  overflow: hidden;
+  color: var(--app-text);
+  font-size: 0.75rem;
+  text-overflow: ellipsis;
+}
+
+.lines {
+  display: grid;
+}
+
+.line {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto auto;
+  gap: 10px;
+  align-items: center;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--app-border);
+}
+
+.line:last-child {
+  border-bottom: 0;
+}
+
+.lineCopy {
+  min-width: 0;
+  display: grid;
+  gap: 2px;
+}
+
+.lineCopy strong,
+.lineCopy span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lineCopy strong {
+  color: var(--app-text);
+  font-size: 0.75rem;
+}
+
+.lineCopy span {
+  color: var(--app-text-muted);
+  font-size: 0.75rem;
+}
+
+.lineAmount {
+  color: var(--app-text);
+  font-size: 0.75rem;
+  font-weight: 760;
+}
+
+.draftFooter,
+.collection {
+  padding: 12px 14px;
+  border-top: 1px solid var(--app-border);
+  background: var(--app-surface-subtle);
+}
+
+.collection {
+  align-items: flex-start;
+}
+
+.collection > div {
+  display: grid;
+  gap: 3px;
+}
+
+.collection strong {
+  color: var(--app-text);
+  font-size: 0.75rem;
+}
+
+.paymentForm {
+  min-width: min(100%, 590px);
+  display: grid;
+  grid-template-columns: minmax(110px, .6fr) minmax(150px, .75fr) minmax(170px, 1fr) auto;
+  gap: 8px;
+  align-items: end;
+}
+
+.paymentForm label {
+  min-width: 0;
+}
+
+@media (max-width: 980px) {
+  .header {
+    display: grid;
+  }
+
+  .headerMetrics {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .paymentForm {
+    width: 100%;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .workspace {
+    padding: 15px;
+  }
+
+  .headerMetrics,
+  .totals,
+  .accountingMetrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .headerMetrics span:nth-child(2),
+  .totals > div:nth-child(2),
+  .accountingMetrics > div:nth-child(2) {
+    border-right: 0;
+  }
+
+  .headerMetrics span:nth-child(-n + 2),
+  .totals > div:nth-child(-n + 2),
+  .accountingMetrics > div:nth-child(-n + 2) {
+    border-bottom: 1px solid var(--app-border);
+  }
+
+  .sectionHeading,
+  .accountingConnection,
+  .profitabilityTitle,
+  .taxProfileHeader,
+  .accountingBackfill,
+  .formFooter,
+  .draftFooter,
+  .collection {
+    align-items: stretch;
+    display: grid;
+  }
+
+  .sectionHeading > p {
+    max-width: none;
+    text-align: left;
+  }
+
+  .costSummaryRow {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .profitabilityMetrics {
+    grid-template-columns: 1fr;
+  }
+
+  .profitabilityMetrics > div {
+    border-right: 0;
+    border-bottom: 1px solid var(--app-border);
+  }
+
+  .profitabilityMetrics > div:last-child {
+    border-bottom: 0;
+  }
+
+  .costSummaryRow strong {
+    grid-column: 1 / -1;
+  }
+
+  .line {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .line > :nth-child(3),
+  .line > :nth-child(4) {
+    grid-column: 2;
+  }
+
+  .accountingBackfillStats {
+    justify-content: flex-start;
+  }
+
+  .paymentForm,
+  .taxReviewForm {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 430px) {
+  .headerMetrics,
+  .totals,
+  .accountingMetrics {
+    grid-template-columns: 1fr;
+  }
+
+  .headerMetrics span,
+  .totals > div,
+  .accountingMetrics > div {
+    border-right: 0;
+    border-bottom: 1px solid var(--app-border);
+  }
+
+  .headerMetrics span:last-child,
+  .totals > div:last-child,
+  .accountingMetrics > div:last-child {
+    border-bottom: 0;
+  }
+
+  .costSummaryRow {
+    grid-template-columns: 1fr;
+  }
+
+  .profitabilityCoverage,
+  .profitabilityAdjustments > div,
+  .taxProfileDetails {
+    display: grid;
+  }
+
+  .costSummaryRow strong {
+    grid-column: 1;
+  }
+
+  .line {
+    grid-template-columns: 1fr;
+  }
+
+  .line > :nth-child(3),
+  .line > :nth-child(4) {
+    grid-column: 1;
+    justify-self: start;
+  }
+}
+
+/* Production financial work uses readable metadata and touch-safe actions. */
+.workspace :global(button[type="submit"]) { min-height: 44px; }
+.lineCopy,.lineAmount,.collection { overflow-wrap: anywhere; }
